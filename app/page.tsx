@@ -1,8 +1,21 @@
-import Link from "next/link";
+"use client";
 
+import Link from "next/link";
+import { useEffect } from "react";
+
+/** Home page at `/`. Renders welcome message, project description, and link to About page. */
 export default function Home() {
+  useEffect(() => {
+    try {
+      performance.mark("page-home-start");
+      performance.measure("page-home-load", "layout-render-start", "page-home-start");
+    } catch (err) {
+      console.error("Failed to measure home page load", err);
+    }
+  }, []);
+
   return (
-    <main style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
+    <main id="main-content" style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
       <h1>Welcome to My Next.js App</h1>
       <p>
         This is a simple Next.js application built to demonstrate basic project

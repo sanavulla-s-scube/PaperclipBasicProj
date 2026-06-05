@@ -1,9 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect } from "react";
 import styles from "./about.module.css";
 
+/** About page at `/about`. Displays app description and back link to Home. Styles are scoped via CSS Module. */
 export default function About() {
+  useEffect(() => {
+    try {
+      performance.mark("page-about-start");
+      performance.measure("page-about-load", "layout-render-start", "page-about-start");
+    } catch (err) {
+      console.error("Failed to measure about page load", err);
+    }
+  }, []);
+
   return (
-    <main className={styles.container}>
+    <main id="main-content" className={styles.container}>
       <h1 className={styles.heading}>About This Application</h1>
       <p className={styles.text}>
         This is a basic Next.js application built to demonstrate routing,

@@ -31,6 +31,13 @@ To create a production build:
 npm run build
 ```
 
+## Styling
+
+This project uses two styling approaches:
+
+- **CSS Modules** for component-scoped styles (see `app/about/about.module.css`)
+- **CSS reset and base typography** in `app/globals.css` for global defaults
+
 ## Project Structure
 
 ```
@@ -47,3 +54,7 @@ app/
 
 - **/** - Home page with welcome message and project description
 - **/about** - About page with application information
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for version history.
