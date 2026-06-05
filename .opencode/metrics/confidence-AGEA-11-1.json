@@ -1,0 +1,16 @@
+{
+  "jira_key": "AGEA-11",
+  "slice": 1,
+  "slice_name": "project-scaffold-home",
+  "child_issue_id": "6e0b654a-ed5c-44a4-a75c-5c10b69c49a2",
+  "assessed_at": "2026-06-05T09:22:30.000Z",
+  "dimensions": {
+    "clarity": "green",
+    "precedent": "green",
+    "complexity": "green",
+    "risk": "green",
+    "dependency": "green"
+  },
+  "overall": "green",
+  "blockers": []
+}

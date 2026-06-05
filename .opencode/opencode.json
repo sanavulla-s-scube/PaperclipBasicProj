@@ -1,0 +1,72 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".opencode/README.md",
+    ".opencode/rules/architecture-standards.md",
+    ".opencode/rules/design-patterns.md",
+    ".opencode/rules/build-methodology.md",
+    ".opencode/rules/context-continuity.md",
+    ".opencode/rules/agentic-safety.md"
+  ],
+  "skills": {
+    "paths": [".opencode/skills"]
+  },
+  "permission": {
+    "bash": {
+      "*": "allow",
+      "git commit*": "ask",
+      "git push*": "ask",
+      "git pull*": "ask",
+      "git merge*": "ask",
+      "git rebase*": "ask",
+      "git reset*": "ask",
+      "git clean*": "ask",
+      "git checkout *": "ask",
+      "git switch *": "ask",
+      "rm *": "ask",
+      "rmdir *": "ask",
+      "del *": "ask",
+      "Remove-Item *": "ask",
+      "docker system prune*": "ask",
+      "kubectl delete *": "ask",
+      "vercel --prod*": "ask",
+      "npm publish*": "ask",
+      "pnpm publish*": "ask"
+    },
+    "read": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow",
+      "*/node_modules/**": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow",
+      "*/node_modules/**": "deny"
+    },
+    "list": {
+      "*": "allow",
+      "*.env.example": "allow",
+      "*/node_modules/**": "deny"
+    },
+    "glob": {
+      "*": "allow",
+      "*.env.example": "allow",
+      "*/node_modules/**": "deny"
+    },
+    "skill": "allow"
+  },
+  "snapshot": true,
+  "default_agent": "build",
+  "compaction": {
+    "auto": true,
+    "tail_turns": 15,
+    "prune": true
+  },
+  "lsp": true,
+  "formatter": true,
+  "plugin": [".opencode/extensions/graphify.js"]
+}
