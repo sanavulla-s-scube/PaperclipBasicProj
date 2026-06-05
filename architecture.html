@@ -80,22 +80,26 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 <script>
 // SCAN_START
 const SCAN = {
-  generated: "2026-06-05T12:30:00Z",
-  files: { source: 5, tests: 0, loc: 218 },
+  generated: "2026-06-05T12:35:00Z",
+  files: { source: 8, tests: 0, loc: 245 },
   layers: {
     L1: { name: "Layout", items: ["app/layout.tsx"], status: "implemented" },
     L2: { name: "Pages", items: ["app/page.tsx", "app/about/page.tsx"], status: "implemented" },
-    L3: { name: "Styles", items: ["app/globals.css", "app/about/about.module.css"], status: "implemented" }
+    L3: { name: "Styles", items: ["app/globals.css", "app/about/about.module.css"], status: "implemented" },
+    L4: { name: "ErrorHandling", items: ["app/error.tsx", "app/loading.tsx"], status: "implemented" },
+    L5: { name: "Instrumentation", items: ["instrumentation.ts"], status: "implemented" }
   },
   wiring: {
     "RootLayout": { inputs: ["children"], output: "ReactNode", params: {}, file: "app/layout.tsx" },
     "HomePage": { inputs: [], output: "ReactNode", params: {}, file: "app/page.tsx" },
-    "AboutPage": { inputs: [], output: "ReactNode", params: {}, file: "app/about/page.tsx" }
+    "AboutPage": { inputs: [], output: "ReactNode", params: {}, file: "app/about/page.tsx" },
+    "ErrorBoundary": { inputs: ["error", "reset"], output: "ReactNode", params: {}, file: "app/error.tsx" },
+    "LoadingFallback": { inputs: [], output: "ReactNode", params: {}, file: "app/loading.tsx" }
   },
   flows: {
     "HomePage": { logic: "Renders static welcome content with Link to /about", query: "static" },
     "AboutPage": { logic: "Renders app description and information with Link to /", query: "static" },
-    "RootLayout": { logic: "Wraps pages with HTML5 structure, nav bar, and metadata", query: "static" }
+    "RootLayout": { logic: "Wraps pages with HTML5 structure, nav bar, metadata, skip-link, and ARIA labels", query: "static" }
   },
   pipeline: { contracts: [] },
   dataReality: {

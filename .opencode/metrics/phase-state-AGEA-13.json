@@ -2,12 +2,12 @@
   "jira_key": "AGEA-13",
   "start_position": "brief",
   "current_position": "Phase 6: Harden",
-  "next_required_action": "hardening_swarm_dispatch",
+  "next_required_action": "wait_approval",
   "approved_artifacts": [
     ".opencode/plans/AGEA-13-phase3-slice2-about-nav.md",
     ".opencode/metrics/execution-outcome-AGEA-13-slice2.json"
   ],
-  "last_completed_step": "build_approved_proceed_harden",
+  "last_completed_step": "harden_swarm_complete",
   "current_slice": "slice2",
   "child_issue_ids": [],
   "completed_slices": ["slice2"],

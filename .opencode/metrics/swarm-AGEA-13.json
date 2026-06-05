@@ -1,0 +1,17 @@
+{
+  "event": "swarm_completion",
+  "jira_key": "AGEA-13",
+  "agents": {
+    "security": "complete",
+    "test": "skipped",
+    "resilience": "complete",
+    "observability": "complete",
+    "accessibility": "complete",
+    "code_standards": "complete",
+    "documentation": "complete",
+    "data_integration": "skipped"
+  },
+  "data_integration_step1_approved": false,
+  "reconciliation_conflicts": 0,
+  "timestamp": "2026-06-05T12:35:00Z"
+}
