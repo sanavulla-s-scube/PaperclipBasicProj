@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — PaperclipBasicProj</title>
+<style>
+:root {
+  --bg: #f5f5f5;
+  --card: #fff;
+  --border: #ddd;
+  --text: #333;
+  --layer1: #e3f2fd;
+  --layer2: #fce4ec;
+  --layer3: #e8f5e9;
+}
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 2rem; }
+h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.meta { font-size: 0.85rem; color: #666; margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+.card h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.card p, .card li { font-size: 0.85rem; margin: 0.25rem 0; }
+.card ul { padding-left: 1.2rem; }
+.status-implemented { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; background: #c8e6c9; color: #2e7d32; }
+.layer-layout { background: var(--layer1); }
+.layer-page { background: var(--layer2); }
+.layer-style { background: var(--layer3); }
+</style>
+</head>
+<body>
+<h1>Architecture Visualisation</h1>
+<p class="meta">Generated: 2026-06-05T12:00:00Z | PaperclipBasicProj</p>
+
+<div class="grid">
+  <div class="card layer-layout">
+    <h3>Layout Layer <span class="status-implemented">implemented</span></h3>
+    <p><strong>app/layout.tsx</strong></p>
+    <ul>
+      <li>Root HTML structure</li>
+      <li>Metadata (title, description)</li>
+      <li>Global CSS import</li>
+      <li>Navigation bar with Home / About links</li>
+    </ul>
+  </div>
+  <div class="card layer-page">
+    <h3>Page Layer <span class="status-implemented">implemented</span></h3>
+    <p><strong>app/page.tsx</strong> (/)</p>
+    <ul>
+      <li>Welcome heading</li>
+      <li>Project description</li>
+      <li>Navigation link to /about</li>
+    </ul>
+    <p style="margin-top:0.5rem"><strong>app/about/page.tsx</strong> (/about)</p>
+    <ul>
+      <li>App description heading</li>
+      <li>Project context information</li>
+      <li>Back link to Home</li>
+    </ul>
+  </div>
+  <div class="card layer-style">
+    <h3>Style Layer <span class="status-implemented">implemented</span></h3>
+    <p><strong>app/globals.css</strong></p>
+    <ul>
+      <li>CSS reset</li>
+      <li>System-ui font stack</li>
+      <li>Link styling</li>
+      <li>Responsive padding</li>
+    </ul>
+    <p style="margin-top:0.5rem"><strong>app/about/about.module.css</strong></p>
+    <ul>
+      <li>Component-scoped About page styles</li>
+    </ul>
+  </div>
+</div>
+
+<h2 style="margin-top: 2rem;">Data Reality</h2>
+<p>No external data dependencies. This is a static client-rendered application with zero integrations.</p>
+
+<script>
+// SCAN_START
+const SCAN = {
+  generated: "2026-06-05T12:00:00Z",
+  files: { source: 5, tests: 0, loc: 95 },
+  layers: {
+    L1: { name: "Layout", items: ["app/layout.tsx"], status: "implemented" },
+    L2: { name: "Pages", items: ["app/page.tsx", "app/about/page.tsx"], status: "implemented" },
+    L3: { name: "Styles", items: ["app/globals.css", "app/about/about.module.css"], status: "implemented" }
+  },
+  wiring: {
+    "RootLayout": { inputs: ["children"], output: "ReactNode", params: {}, file: "app/layout.tsx" },
+    "HomePage": { inputs: [], output: "ReactNode", params: {}, file: "app/page.tsx" },
+    "AboutPage": { inputs: [], output: "ReactNode", params: {}, file: "app/about/page.tsx" }
+  },
+  flows: {
+    "HomePage": { logic: "Renders static welcome content with Link to /about", query: "static" },
+    "AboutPage": { logic: "Renders app description and information with Link to /", query: "static" },
+    "RootLayout": { logic: "Wraps pages with HTML5 structure, nav bar, and metadata", query: "static" }
+  },
+  pipeline: { contracts: [] },
+  dataReality: {
+    sources: [],
+    summary: { total: 0, real: 0, synthetic: 0, unknown: 0, fallbackActive: 0, coveragePercent: 100 }
+  }
+};
+// SCAN_END
+</script>
+</body>
+</html>
