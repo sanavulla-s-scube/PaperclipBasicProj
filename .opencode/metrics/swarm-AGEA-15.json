@@ -1,0 +1,27 @@
+{
+  "event": "swarm_completion",
+  "jira_key": "AGEA-15",
+  "agents": {
+    "security": "complete",
+    "test": "skipped",
+    "resilience": "complete",
+    "observability": "complete",
+    "accessibility": "complete",
+    "code_standards": "complete",
+    "documentation": "complete",
+    "data_integration": "skipped"
+  },
+  "data_integration_step1_approved": false,
+  "reconciliation_conflicts": 0,
+  "timestamp": "2026-06-09T06:08:00.000Z",
+  "notes": {
+    "security": "ARIA attributes, no XSS vectors, input validation enforced",
+    "test": "No testing framework configured in package.json",
+    "resilience": "try/catch in useEffect for performance marks",
+    "observability": "Performance marks on page and layout render, console.warn/error for API failures",
+    "accessibility": "aria-invalid, aria-describedby, role=alert, skip-link, keyboard-visible focus styles",
+    "code_standards": "Lint passes (0 errors), TypeScript build succeeds",
+    "documentation": "Code has JSDoc-style comments on all components",
+    "data_integration": "No mock patterns detected — synthetic form data is by design"
+  }
+}
