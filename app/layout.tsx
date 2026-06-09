@@ -8,11 +8,11 @@ export const metadata: Metadata = {
     default: "My Next.js App",
     template: "%s | My Next.js App",
   },
-  description: "A basic Next.js application with two pages built using the App Router.",
+  description: "A basic Next.js application with pages built using the App Router.",
   robots: { index: true, follow: true },
   openGraph: {
     title: "My Next.js App",
-    description: "A basic Next.js application with two pages built using the App Router.",
+    description: "A basic Next.js application with pages built using the App Router.",
     type: "website",
   },
 };
@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 
 /**
  * Root layout wrapping every page with HTML structure, metadata, skip-to-content link,
- * a persistent navigation bar (Home / About), and responsive viewport settings.
+ * a persistent navigation bar (Home / About / Contact), and responsive viewport settings.
  */
 export default function RootLayout({
   children,
@@ -51,6 +51,7 @@ export default function RootLayout({
           <nav aria-label="Main navigation" style={navStyle}>
             <Link href="/" style={navLinkStyle}>Home</Link>
             <Link href="/about" style={navLinkStyle}>About</Link>
+            <Link href="/contact" style={navLinkStyle}>Contact</Link>
           </nav>
         </header>
         {children}

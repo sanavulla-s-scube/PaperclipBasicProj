@@ -30,7 +30,7 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 </head>
 <body>
 <h1>Architecture Visualisation</h1>
-<p class="meta">Generated: 2026-06-05T12:30:00Z | PaperclipBasicProj | Updated during Phase 6 hardening</p>
+<p class="meta">Generated: 2026-06-09T11:30:00Z | PaperclipBasicProj | Updated after Phase 5 build (AGEA-16 Contact Us)</p>
 
 <div class="grid">
   <div class="card layer-layout">
@@ -40,7 +40,7 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
       <li>Root HTML structure</li>
       <li>Metadata (title, description)</li>
       <li>Global CSS import</li>
-      <li>Navigation bar with Home / About links</li>
+      <li>Navigation bar with Home / About / Contact links</li>
     </ul>
   </div>
   <div class="card layer-page">
@@ -57,6 +57,13 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
       <li>Project context information</li>
       <li>Back link to Home</li>
     </ul>
+    <p style="margin-top:0.5rem"><strong>app/contact/page.tsx</strong> (/contact)</p>
+    <ul>
+      <li>Contact form (Name, Email, Subject, Message)</li>
+      <li>Required-field validation</li>
+      <li>Email format check</li>
+      <li>Confirmation message on submit</li>
+    </ul>
   </div>
   <div class="card layer-style">
     <h3>Style Layer <span class="status-implemented">implemented</span></h3>
@@ -71,6 +78,11 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
     <ul>
       <li>Component-scoped About page styles</li>
     </ul>
+    <p style="margin-top:0.5rem"><strong>app/contact/contact.module.css</strong></p>
+    <ul>
+      <li>Component-scoped Contact form styles</li>
+      <li>Field layout, error states, confirmation card</li>
+    </ul>
   </div>
 </div>
 
@@ -80,12 +92,12 @@ h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 <script>
 // SCAN_START
 const SCAN = {
-  generated: "2026-06-05T12:35:00Z",
-  files: { source: 8, tests: 0, loc: 245 },
+  generated: "2026-06-09T11:30:00Z",
+  files: { source: 10, tests: 0, loc: 370 },
   layers: {
     L1: { name: "Layout", items: ["app/layout.tsx"], status: "implemented" },
-    L2: { name: "Pages", items: ["app/page.tsx", "app/about/page.tsx"], status: "implemented" },
-    L3: { name: "Styles", items: ["app/globals.css", "app/about/about.module.css"], status: "implemented" },
+    L2: { name: "Pages", items: ["app/page.tsx", "app/about/page.tsx", "app/contact/page.tsx"], status: "implemented" },
+    L3: { name: "Styles", items: ["app/globals.css", "app/about/about.module.css", "app/contact/contact.module.css"], status: "implemented" },
     L4: { name: "ErrorHandling", items: ["app/error.tsx", "app/loading.tsx"], status: "implemented" },
     L5: { name: "Instrumentation", items: ["instrumentation.ts"], status: "implemented" }
   },
@@ -93,18 +105,20 @@ const SCAN = {
     "RootLayout": { inputs: ["children"], output: "ReactNode", params: {}, file: "app/layout.tsx" },
     "HomePage": { inputs: [], output: "ReactNode", params: {}, file: "app/page.tsx" },
     "AboutPage": { inputs: [], output: "ReactNode", params: {}, file: "app/about/page.tsx" },
+    "ContactPage": { inputs: [], output: "ReactNode", params: {}, file: "app/contact/page.tsx" },
     "ErrorBoundary": { inputs: ["error", "reset"], output: "ReactNode", params: {}, file: "app/error.tsx" },
     "LoadingFallback": { inputs: [], output: "ReactNode", params: {}, file: "app/loading.tsx" }
   },
   flows: {
     "HomePage": { logic: "Renders static welcome content with Link to /about", query: "static" },
     "AboutPage": { logic: "Renders app description and information with Link to /", query: "static" },
-    "RootLayout": { logic: "Wraps pages with HTML5 structure, nav bar, metadata, skip-link, and ARIA labels", query: "static" }
+    "ContactPage": { logic: "Renders contact form (Name, Email, Subject, Message) with client-side validation and confirmation on submit", query: "static" },
+    "RootLayout": { logic: "Wraps pages with HTML5 structure, nav bar (Home/About/Contact), metadata, skip-link, and ARIA labels", query: "static" }
   },
   pipeline: { contracts: [] },
   dataReality: {
-    sources: [],
-    summary: { total: 0, real: 0, synthetic: 0, unknown: 0, fallbackActive: 0, coveragePercent: 100 }
+    sources: [{ name: "form-submission", kind: "synthetic", approach: "Client-side state (useState)" }],
+    summary: { total: 1, real: 0, synthetic: 1, unknown: 0, fallbackActive: 0, coveragePercent: 100 }
   }
 };
 // SCAN_END
