@@ -1,0 +1,16 @@
+{
+  "event": "shipped",
+  "jira_key": "AGEA-11",
+  "slice": "all",
+  "pr_number": null,
+  "branch": "feature/AGEA-11-setup-basic-nextjs-project",
+  "files_changed": 17,
+  "tests_added": 0,
+  "coverage_percent": null,
+  "hardening_agents_complete": null,
+  "hardening_skipped": true,
+  "hardening_skip_reason": "Human requested ship directly - Phase 6 hardening was not explicitly run but Slice 2 had hardening agents completed",
+  "remote": "local_folder - no remote configured",
+  "git_tag": "v1.0.0",
+  "timestamp": "2026-06-09T04:55:00.000Z"
+}
